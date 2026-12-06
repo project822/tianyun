@@ -1,0 +1,10 @@
+
+const fortunes=[
+['大吉','春風入戶百花開\n雲散天青福自來','今日適合主動把握機會。','勇敢表達善意','專注攻克難題','依計畫儲蓄','主動聯繫朋友'],
+['中吉','明月照窗心自定\n小舟順水向前行','穩定前進比急於求成更好。','耐心傾聽','複習既有知識','理性消費','合作有益'],
+['小吉','細雨潤田苗漸長\n微光亦可照前程','小小的進步值得珍惜。','從日常關心開始','完成一項小目標','記錄今日開支','分享善意'],
+['末吉','山路迴環終有徑\n且待東風送暖來','暫時沒有答案也無妨，保持耐心。','給彼此空間','整理錯題','延後非必要購物','避免過度猜測'],
+['凶','浮雲暫掩天邊月\n守得心明不畏寒','今日宜放慢步調，遇事先確認。','避免衝動爭執','拆解困難任務','避免衝動消費','有疑問就溝通'],
+['大凶','風急且將舟繫岸\n夜深留燈待曉光','這只是提醒休息與謹慎，不代表壞事必然發生。','先照顧自己的感受','必要時尋求協助','不做倉促決定','向可信任的人求助']];
+const colors=['朱紅','金黃','墨綠','月白','靛青','淡紫','琥珀'];const weights=[18,25,25,18,10,4];const $=id=>document.getElementById(id);const key='tianyun-history-v1';function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}function read(k){try{const a=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(a)?a:[]}catch{return []}}function save(k,a){try{localStorage.setItem(k,JSON.stringify(a));return true}catch{return false}}function animate(fn){$('draw').disabled=true;$('cup').classList.add('shake');$('status').textContent='籤筒搖動中…';setTimeout(fn,1200)}function go(file,r){location.href=file+'#'+encodeURIComponent(JSON.stringify(r))}function payload(){try{return JSON.parse(decodeURIComponent(location.hash.slice(1)))}catch{return null}}function add(parent,tag,value){const e=document.createElement(tag);e.textContent=value;parent.append(e);return e}
+const poems=[["甲子", "日出便見風雲散\n光明清淨照世間\n一向前途通大道\n萬事清吉保平安", "日出驅散陰霾，前路逐漸明朗。", "日出、風雲與大道構成由阻礙轉向希望的意象。", "包公請雷驚仁宗"], ["甲寅", "於今此景正當時\n看看欲吐百花魁\n若能遇得春色到\n一灑清吉脫塵埃", "花將盛開，象徵等待合適時機。", "以春色與花朵比喻機會成熟。", "姜太公渭濱垂釣"], ["甲辰", "勸君把定心莫虛\n天註衣祿自有餘\n和合重重常吉慶\n時來終遇得明珠", "穩定心志，等待時機與合作帶來收穫。", "明珠象徵珍貴的成果。", "鄭元和中舉為官"], ["甲午", "風恬浪靜可行舟\n恰是中秋月一輪\n凡事不須多憂慮\n福祿自有慶家門", "風浪平息，適合安定心情再前進。", "行舟與圓月象徵平穩及團圓。", "勾踐復國"]];const newKey='tianyun-v5-history';function toss(){const a=Math.random()<.5,b=Math.random()<.5;return {a,b,type:a!==b?0:a?1:2}}const names=['聖筊','笑筊','陰筊'];const source='https://zh.wikisource.org/zh-hant/天上聖母六十甲子籤';
