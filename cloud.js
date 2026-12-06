@@ -11,3 +11,5 @@ const convert=x=>({date:x.date,topic:x.topic,index:x.fortuneId-1});
 const fail=e=>{console.error(e);const s=document.getElementById('status')||document.getElementById('cloudStatus');if(s)s.textContent='操作失敗：'+(e.code||e.message)+'，請重試或確認 Firebase 設定。';};
 async function user(){let u=await ready;if(!u){location.replace('index.html');return null}if(u.uid===admin){location.replace('admin.html');return null}const s=await getDoc(profile(u));if(!s.exists()){location.replace('index.html');return null}await setDoc(profile(u),{lastActive:serverTimestamp()},{merge:true});return u;}
 window.cloud={ready,auth,db,admin,day,user,ref,convert,fail,profile,getDoc,setDoc,serverTimestamp,runTransaction,collection,getDocs,collectionGroup,signInAnonymously,signInWithEmailAndPassword,signOut};
+
+ready.then(async u=>{if(!u||u.uid===admin)return;const s=await getDoc(profile(u));if(s.exists())document.querySelectorAll("[data-member]").forEach(a=>a.hidden=false);}).catch(fail);
